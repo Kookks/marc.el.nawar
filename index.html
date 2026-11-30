@@ -404,6 +404,13 @@ section.more{padding-top:clamp(56px,8vw,96px)}
 /* Research section: one card per row on phones (Nov 22 2026) */
 @media (max-width:760px){#build .caps{grid-template-columns:1fr}}
 
+/* More projects: Locus full width, the rest in a 2 x 2 grid (Nov 30 2026) */
+.more .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+.more .card-wide:not(:first-child){grid-column:auto;grid-template-columns:170px minmax(0,1fr);gap:0 20px}
+.more .card-wide:not(:first-child) .cimg{aspect-ratio:4/5}
+.more .card-wide:not(:first-child) .cimg img{height:100%;object-fit:cover}
+@media (max-width:760px){.more .cards{grid-template-columns:minmax(0,1fr)}.more .card-wide:not(:first-child){grid-template-columns:120px minmax(0,1fr);gap:0 16px}.more .card-wide:not(:first-child) .cimg{max-width:none}.more .card-wide:not(:first-child) .txt{order:0}}
+
 </style>
 </head>
 <body>
