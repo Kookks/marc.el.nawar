@@ -1,0 +1,830 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Marc El Nawar · Mechanical Engineering Portfolio</title>
+<meta name="description" content="Marc El Nawar makes products that fit people, not the other way around: IronCast, a scanned and printed adjustable cast; a self-gating mixing nozzle at UT Austin MASLab; Flatout.lb, one-off pieces for collectors.">
+<meta property="og:title" content="Marc El Nawar · Mechanical Engineering Portfolio">
+<meta property="og:description" content="Marc El Nawar makes products that fit people, not the other way around: IronCast, a scanned and printed adjustable cast; a self-gating mixing nozzle at UT Austin MASLab; Flatout.lb, one-off pieces for collectors.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="images/ironcast-studio.jpg">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='10' fill='%23C8007A'/><text x='32' y='43' font-family='Arial' font-weight='700' font-size='30' text-anchor='middle' fill='white'>ME</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap">
+<style>
+/* Main edition. Reference: https://www.media.mit.edu  ·  probed 2026-10-19: neue-haas-grotesk-display 500/700, ink #201F20, grey #A0A0A0, magenta #EC008C, square 1.6px outlined buttons, edge-to-edge image grid */
+:root{
+  --paper:#FFFFFF;
+  --sheet:#FFFFFF;
+  --ink:#201F20;
+  --ink-2:#5E5C5E;
+  --rule:#E6E6E6;
+  --grid:transparent;
+  --accent:#C8007A;
+  --bright:#EC008C;
+  --bright-text:#C8007A;
+  --accent-soft:#F0F0F0;
+  --resin:#FBE1F0;
+  --link:#201F20;
+  --link-line:#EC008C;
+  --header-bg:#FFFFFF;
+  --header-fg:#201F20;
+  --btn-bg:#201F20;
+  --btn-fg:#FFFFFF;
+  --btn-hover:#C8007A;
+  --band-dark:#201F20;
+  --band-dark-fg:#FFFFFF;
+  --dark-ink-2:#BDBCBD;
+  --dark-rule:rgba(255,255,255,.2);
+  --accent-on-dark:#FF5CB8;
+  --foot-bg:#F0F0F0;
+  --foot-fg:#201F20;
+  --foot-ink-2:#5E5C5E;
+  --foot-rule:#D6D6D6;
+  --bright-on-foot:#C8007A;
+  --f-display:"Neue Haas Grotesk Display Pro","neue-haas-grotesk-display","Helvetica Neue","Inter Tight",Helvetica,Arial,sans-serif;
+  --f-body:"Neue Haas Grotesk Display Pro","neue-haas-grotesk-display","Helvetica Neue","Inter Tight",Helvetica,Arial,sans-serif;
+  --f-label:"Neue Haas Grotesk Display Pro","neue-haas-grotesk-display","Helvetica Neue","Inter Tight",Helvetica,Arial,sans-serif;
+  --marker:"+ ";
+  --radius:0;
+  --btn-radius:0;
+  --chip-radius:0;
+  --img-radius:0;
+  --max:1120px;
+  color-scheme:light;
+}
+/* ============================================================
+   BASE LAYOUT — shared by every school edition.
+   Colors and fonts come ONLY from tokens set by the theme file.
+   Do not put school colors here; put them in themes/<id>.json.
+   ============================================================ */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:clip}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{background-color:var(--paper);
+  background-image:linear-gradient(to right,var(--grid) 1px,transparent 1px),linear-gradient(to bottom,var(--grid) 1px,transparent 1px);
+  background-size:48px 48px;color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.6;margin:0;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top, 0px);z-index:10;background:var(--header-bg)}
+.wrap{max-width:var(--max);margin:0 auto}
+[id]{scroll-margin-top:96px}
+a{color:var(--link);text-decoration:underline;text-decoration-color:var(--link-line);text-decoration-thickness:1.5px;text-underline-offset:3px}
+a:hover{color:var(--accent)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--bright);outline-offset:3px;border-radius:2px}
+h1,h2,h3,h4{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.1}
+p{margin:0}
+img,video{max-width:100%}
+.mono{font-family:var(--f-label);font-size:13.5px;color:var(--ink-2)}
+
+/* Full-width colour bands (content stays in the .wrap column) */
+.band{background:var(--band-bg);box-shadow:0 0 0 100vmax var(--band-bg);clip-path:inset(0 -100vmax);color:var(--ink)}
+.band-card{--band-bg:var(--sheet)}
+.band-paper{--band-bg:var(--paper)}
+.band-dark{--band-bg:var(--band-dark);--ink:var(--band-dark-fg);--ink-2:var(--dark-ink-2);--rule:var(--dark-rule);--sheet:var(--band-dark);--accent:var(--accent-on-dark);--link:var(--band-dark-fg)}
+.band-foot{--band-bg:var(--foot-bg);--ink:var(--foot-fg);--ink-2:var(--foot-ink-2);--rule:var(--foot-rule);--accent:var(--foot-fg);--link:var(--foot-fg)}
+
+/* Header */
+header.top{position:sticky;top:env(safe-area-inset-top, 0px);z-index:5;background:var(--header-bg);color:var(--header-fg);
+  box-shadow:0 0 0 100vmax var(--header-bg);clip-path:inset(0 -100vmax)}
+header.top .wrap{display:flex;gap:24px;align-items:center;min-height:64px}
+.brand{font-family:var(--f-display);font-weight:700;font-size:19px;color:var(--header-fg);text-decoration:none;line-height:1.1;padding-block:12px}
+nav{display:flex;gap:20px;flex-wrap:wrap;margin-left:auto}
+nav a{font-family:var(--f-body);font-size:15.5px;font-weight:500;color:var(--header-fg);text-decoration:none}
+nav a:hover{color:var(--header-fg);text-decoration:underline;text-decoration-color:var(--bright);text-decoration-thickness:2px;text-underline-offset:6px}
+.cta-sq{display:none}
+@media (max-width:700px){
+  nav{gap:14px}
+  nav a{font-size:14px}
+  nav a[href="#experience"]{display:none}
+}
+
+/* Hero */
+.hero{padding-block:72px 48px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:40px;align-items:end}
+.hero-grid.no-photo{grid-template-columns:minmax(0,1fr)}
+@media (max-width:820px){.hero-grid{grid-template-columns:minmax(0,1fr)}.hero-grid .headshot{max-width:260px}}
+.hero-text{display:grid;gap:24px;min-width:0}
+.hero h1{font-weight:700;font-size:clamp(44px,8vw,96px);letter-spacing:-.02em;line-height:.98}
+.thesis{font-family:var(--f-body);font-weight:500;font-size:clamp(23px,3vw,32px);line-height:1.28;letter-spacing:-.01em;max-width:24ch;text-wrap:balance}
+.thesis .hl{color:var(--accent)}
+.lede{font-size:clamp(17px,1.6vw,19px);max-width:40ch}
+.facts{display:flex;flex-wrap:wrap;gap:8px 22px}
+.facts span{font-size:15px;color:var(--ink-2)}
+.facts span::before{content:var(--marker);color:var(--bright);font-weight:700}
+.facts b{color:var(--ink);font-weight:600}
+.seeking{border:1.5px solid var(--bright);border-radius:var(--radius);padding:14px 18px;max-width:62ch;background:var(--sheet)}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--f-body);font-size:16px;font-weight:600;padding:12px 20px;border:2px solid var(--ink);
+  color:var(--ink);text-decoration:none;background:transparent;cursor:pointer;border-radius:var(--btn-radius)}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn.primary{background:var(--btn-bg);border-color:var(--btn-bg);color:var(--btn-fg)}
+.btn.primary:hover{background:var(--btn-hover);border-color:var(--btn-hover);color:var(--btn-fg)}
+.headshot{margin:0;aspect-ratio:4/5}
+.headshot img{width:100%;height:100%;object-fit:cover;display:block;border-radius:var(--img-radius)}
+
+/* Awards strip */
+.awards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));border-top:4px solid var(--accent);margin-bottom:8px}
+.awards div{padding:18px 18px 18px 0;display:grid;gap:4px;align-content:start;min-width:0}
+.awards div + div{padding-left:18px;border-left:1px solid var(--rule)}
+.awards strong{font-family:var(--f-display);font-size:18px;font-weight:700;line-height:1.25}
+@media (max-width:480px){.awards div + div{padding-left:0;border-left:0;border-top:1px solid var(--rule)}}
+
+/* Sections */
+section.block{padding-block:48px}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:28px;padding-bottom:12px;border-bottom:1px solid var(--ink)}
+.sec-head h2{font-size:clamp(28px,3.4vw,40px);font-weight:700;letter-spacing:-.015em}
+
+/* Project sheet */
+.sheet{background:var(--sheet);border-top:1px solid var(--rule);margin-bottom:40px}
+.sheet-body{padding-block:clamp(18px,3.5vw,36px);display:grid;gap:28px}
+.sheet h3{font-size:clamp(28px,4vw,44px);font-weight:700;letter-spacing:-.02em}
+.kicker{display:flex;flex-wrap:wrap;gap:6px 12px}
+.kicker .mono{color:var(--accent);font-weight:600}
+.kicker .mono + .mono::before{content:"·";margin-right:12px;color:var(--ink-2)}
+.outcome{font-weight:500;font-size:clamp(18px,2vw,22px);max-width:62ch;line-height:1.45}
+.two{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;align-items:start}
+@media (max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.gallery .wide{grid-column:1 / -1}
+.gallery.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:620px){.gallery.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+figure.img{margin:0;display:grid;gap:6px;align-content:start;min-width:0}
+figure.img img,figure.img video{width:100%;height:auto;display:block;background:var(--sheet);border-radius:var(--img-radius)}
+.gallery figure.img img{object-fit:cover;aspect-ratio:4/3}
+.gallery figure.img.wide img{aspect-ratio:2/1}
+.gallery.g3 figure:not(.wide) img,.gallery.g3 figure:not(.wide) video{aspect-ratio:3/4;object-fit:cover}
+figcaption{font-size:13.5px;color:var(--ink-2)}
+.wins{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.wins li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:baseline;padding-bottom:14px;border-bottom:1px solid var(--rule)}
+.wins li:last-child{border-bottom:0;padding-bottom:0}
+.wins .tag{font-family:var(--f-label);font-size:14px;font-weight:700;color:var(--bright-text);min-width:7.5em}
+.wins .tag::before{content:var(--marker)}
+.wins strong{font-weight:600}
+.panel,.role{display:grid;gap:10px;min-width:0}
+.panel p{max-width:62ch}
+.panel h4,.role h4{font-family:var(--f-body);font-size:15px;font-weight:700;color:var(--ink)}
+.panel .mt{margin-top:12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:13.5px;background:var(--accent-soft);padding:5px 10px;color:var(--ink);border-radius:var(--chip-radius)}
+.next{border:1.5px solid var(--bright);border-radius:var(--radius);padding:16px 18px;display:grid;gap:6px;margin-top:14px}
+
+/* Mechanism diagram */
+.diagram{padding:16px;background:var(--accent-soft);border-radius:var(--radius)}
+.diagram svg{width:100%;height:auto;display:block}
+.diagram .cap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:8px}
+svg .ln{stroke:var(--ink);fill:none;stroke-width:2}
+svg .thin{stroke:var(--ink-2);fill:none;stroke-width:1.3}
+svg .body{fill:var(--sheet);stroke:var(--ink);stroke-width:2}
+svg .resin{fill:var(--resin);stroke:none}
+svg .acc{stroke:var(--accent);fill:none;stroke-width:2.2}
+svg .accf{fill:var(--accent);stroke:none}
+svg .imp{fill:var(--ink);stroke:none}
+svg text{font-family:var(--f-body);font-size:12px;fill:var(--ink-2)}
+svg text.h{fill:var(--ink);font-size:13px;font-weight:600}
+
+/* Title block under each project */
+.titleblock{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink)}
+.titleblock div{padding:10px 14px;border-right:1px solid var(--rule);min-width:0}
+.titleblock div:first-child{padding-left:0}
+.titleblock div:last-child{border-right:0}
+.titleblock .k{display:block;font-family:var(--f-label);font-size:12px;color:var(--ink-2)}
+.titleblock .v{font-size:14px;font-weight:600;color:var(--ink);overflow-wrap:anywhere}
+@media (max-width:620px){.titleblock{grid-template-columns:repeat(2,minmax(0,1fr))}.titleblock div:nth-child(2){border-right:0}.titleblock div:nth-child(-n+2){border-bottom:1px solid var(--rule)}.titleblock div:nth-child(3){padding-left:0}}
+
+/* Project cards */
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 22px;align-items:start}
+@media (max-width:760px){.cards{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--sheet);display:grid;grid-template-rows:auto 1fr;min-width:0}
+.card .cimg{margin:0;aspect-ratio:4/5;max-width:100%;background:var(--paper);overflow:hidden;border-radius:var(--img-radius)}
+.card .cimg img{width:100%;height:100%;object-fit:cover;display:block}
+.card .txt{padding:16px 0 4px;display:grid;gap:8px;align-content:start}
+.card h3{font-size:23px;font-weight:700}
+
+/* What I do */
+.caps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.caps div{padding:20px 20px 20px 0;display:grid;gap:10px;align-content:start;min-width:0}
+.caps div + div{padding-left:20px;border-left:1px solid var(--rule)}
+.caps h3{font-size:26px;font-weight:700;color:var(--ink)}
+.caps ul{margin:0;padding:0;list-style:none;display:grid;gap:4px;font-size:15.5px}
+@media (max-width:520px){.caps div + div{padding-left:0;border-left:0;border-top:1px solid var(--rule)}}
+
+/* Rows (experience, beyond the lab) */
+.rows{display:grid}
+.row{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:8px 24px;padding-block:16px;border-bottom:1px solid var(--rule)}
+.row:last-child{border-bottom:0}
+@media (max-width:640px){.row{grid-template-columns:minmax(0,1fr)}}
+.row h3{font-size:20px;font-weight:700;margin-bottom:4px}
+.row p{max-width:64ch}
+.row .meta{font-family:var(--f-label);font-size:14px;font-weight:600;color:var(--accent)}
+.beyond{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;align-items:start}
+@media (max-width:820px){.beyond{grid-template-columns:minmax(0,1fr)}.beyond figure.img{max-width:420px}}
+.beyond figure.img img{aspect-ratio:3/4;object-fit:cover}
+
+/* Footer / contact */
+footer.contact-band{padding-block:56px 64px;margin-top:8px}
+footer.contact-band h2{font-size:clamp(28px,3.6vw,40px);font-weight:700}
+.contact-intro{margin-top:8px;max-width:60ch;color:var(--ink-2)}
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:18px;margin-top:22px}
+.contact div{display:grid;gap:4px;min-width:0}
+.contact .v{font-size:17px;overflow-wrap:anywhere}
+.copy{font-family:var(--f-label);font-size:13px;font-weight:600;background:none;border:0;color:var(--bright-on-foot);padding:0;cursor:pointer;justify-self:start}
+.foot-note{margin-top:36px}
+
+/* ============================================================
+   Role-hero components (Oct 2026): hero role line,
+   IronCast process gallery, nozzle context and iterations, capstone card,
+   Flatout photos and numbers. Colors come from tokens only.
+   ============================================================ */
+.eyebrow{font-family:var(--f-label);font-size:14px;font-weight:700;color:var(--bright-text)}
+.gallery.result{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+.gallery.result figure.img:first-child img{aspect-ratio:2/1}
+.gallery.result figure.img:last-child img{aspect-ratio:1/1}
+@media (max-width:620px){.gallery.result{grid-template-columns:minmax(0,1fr)}.gallery.result figure.img:last-child img{aspect-ratio:4/3}}
+.gallery.g4p{grid-template-columns:repeat(4,minmax(0,1fr))}
+.gallery.g4p figure.img img{aspect-ratio:4/3}
+@media (max-width:820px){.gallery.g4p{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.step{font-family:var(--f-label);font-weight:700;color:var(--bright-text);margin-right:6px}
+
+/* Mechanism iterations */
+.iter{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ink)}
+.iter li{padding:14px 16px 16px 0;display:grid;gap:6px;align-content:start;min-width:0}
+.iter li + li{padding-left:16px;border-left:1px solid var(--rule)}
+.iter strong{font-family:var(--f-display);font-size:19px;font-weight:700;letter-spacing:-.02em;line-height:1.15}
+.iter p{font-size:15px;color:var(--ink-2)}
+.verdict{justify-self:start;font-family:var(--f-label);font-size:12.5px;font-weight:700;padding:3px 8px;border:1.5px solid var(--ink-2);color:var(--ink-2)}
+.verdict.built{border-color:var(--accent);background:var(--accent);color:#FFFFFF}
+@media (max-width:620px){.iter{grid-template-columns:minmax(0,1fr)}.iter li + li{padding-left:0;border-left:0;border-top:1px solid var(--rule)}}
+
+/* Work-in-progress tag and pipeline schematic */
+.wip{justify-self:start;font-family:var(--f-label);font-size:13px;font-weight:700;color:var(--bright-text);border:1.5px solid var(--bright-text);padding:3px 9px}
+.pipe{padding:16px;background:var(--accent-soft);overflow-x:auto}
+.pipe svg{width:100%;min-width:520px;height:auto;display:block}
+.pipe .cap{margin-top:8px}
+
+/* Production numbers (Flatout) */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));border-top:4px solid var(--ink)}
+.stats div{padding:16px 16px 16px 0;display:grid;gap:4px;align-content:start;min-width:0}
+.stats div + div{padding-left:16px;border-left:1px solid var(--rule)}
+.stats b{font-family:var(--f-display);font-size:clamp(34px,4.6vw,52px);font-weight:700;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.stats span{font-size:15px;color:var(--ink-2)}
+@media (max-width:480px){.stats div + div{padding-left:0;border-left:0;border-top:1px solid var(--rule)}}
+.lead-p{max-width:62ch;font-size:clamp(17px,1.7vw,19px)}
+
+.flat{display:grid;gap:28px}
+.caps{grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))}
+
+/* Hero: role line, large name, keyword line */
+.role-hero{padding-block:80px 48px}
+.role-hero .hero-text{gap:20px}
+.kicker-role{font-family:var(--f-label);font-size:14px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--bright-text)}
+.role-hero h1{font-size:clamp(52px,10vw,124px);line-height:.9;letter-spacing:-.045em}
+.keywords{text-wrap:balance;font-family:var(--f-display);font-size:clamp(20px,2.6vw,30px);font-weight:500;letter-spacing:-.02em;color:var(--ink-2);max-width:none}
+.role-hero .facts{margin-top:4px}
+/* Nozzle context and Flatout photos */
+.why{display:grid;gap:12px;max-width:68ch;padding:20px 22px;background:var(--accent-soft);border-top:4px solid var(--bright)}
+.why h4{font-family:var(--f-body);font-size:15px;font-weight:700}
+.flat-g{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:620px){.flat-g{grid-template-columns:minmax(0,1fr)}}
+.flat-g figure.img img{aspect-ratio:1/1;object-fit:cover}
+.gallery figure.img.wide.natural img{aspect-ratio:auto}
+.gallery.fitted figure.img img{aspect-ratio:auto;object-fit:contain;max-height:360px;background:var(--accent-soft)}
+.iter p{font-size:15px;color:var(--ink-2)}
+
+/* Credit line under a project's role (who built what it builds on) */
+.credit{font-size:14.5px;color:var(--ink-2);max-width:62ch;margin-top:8px}
+
+/* IronCast result row with the studio shot first (square, white background, never cropped) */
+.gallery.result.lead-left{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
+.gallery.result.lead-left figure.img:first-child img{aspect-ratio:1/1}
+.gallery.result.lead-left figure.img:last-child img{aspect-ratio:2/1}
+.gallery figure.img.contain img{object-fit:contain;background:#FFFFFF}
+@media (max-width:620px){.gallery.result.lead-left{grid-template-columns:minmax(0,1fr)}.gallery.result.lead-left figure.img:last-child img{aspect-ratio:2/1}}
+
+/* Research interests (UT Austin edition) */
+.interests{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.interests > div{background:var(--accent-soft);border-left:5px solid var(--accent);padding:20px 22px;display:grid;gap:8px;align-content:start;min-width:0}
+.interests h3{font-size:22px;line-height:1.2}
+.interests p{max-width:58ch}
+.seeking a{color:var(--link);text-decoration-color:var(--link-line);text-underline-offset:3px;white-space:nowrap}
+
+/* More projects: one full-width row per project, narrow media column (after Tatiana Nohra's Locus row) */
+.card-wide{grid-column:1/-1;display:grid;grid-template-rows:auto;grid-template-columns:260px minmax(0,1fr);gap:0 40px;align-items:start}
+.card-wide .cimg{aspect-ratio:auto;background:none}
+.card-wide .cimg img,.card-wide .cimg video{width:100%;height:auto;object-fit:contain;display:block}
+.bars{margin:18px 0 4px;max-width:560px}
+.bars figcaption{font-size:13px;color:var(--ink-2);margin-bottom:8px}
+.bar{display:grid;grid-template-columns:110px minmax(0,1fr) 40px;align-items:center;gap:12px;font-size:14px;margin:6px 0}
+.bar-track{height:6px;background:var(--rule)}
+.bar-track i{display:block;height:100%;background:var(--accent)}
+.bar-base .bar-track i{background:var(--ink-2)}
+.bar-val{text-align:right;font-variant-numeric:tabular-nums}
+@media (max-width:760px){.card-wide{grid-template-columns:minmax(0,1fr)}.card-wide .cimg{max-width:300px}.card-wide .txt{order:-1}.bar{grid-template-columns:96px minmax(0,1fr) 36px}}
+
+/* ===== Main signature details ===== */
+/* media.mit.edu signature: white header, tight bold grotesk headlines, magenta labels,
+   square outlined buttons, edge-to-edge photos with a small white notch at the lower left */
+header.top{border-bottom:1px solid var(--rule)}
+header.top .wrap{min-height:68px}
+.brand{font-size:21px;letter-spacing:-.03em;font-weight:700}
+nav a{font-weight:500;color:var(--ink-2)}
+nav a:hover{color:var(--ink);text-decoration-color:var(--bright)}
+.cta-sq{display:inline-flex;align-items:center;border:1.6px solid var(--ink);color:var(--ink);text-decoration:none;font-weight:700;font-size:15px;padding:8px 16px}
+.cta-sq:hover{background:var(--ink);color:var(--paper)}
+nav a[href="#contact"]{display:none}
+@media (max-width:760px){nav{display:none}.cta-sq{margin-left:auto}}
+
+h1,h2,h3{letter-spacing:-.035em}
+.hero h1{font-weight:700;line-height:.92}
+.hero .mono{color:var(--accent);font-weight:700;font-size:14.5px}
+.thesis{font-weight:700;letter-spacing:-.025em;max-width:30ch}
+.thesis .hl{color:var(--accent)}
+.btn{border-width:1.6px;font-weight:700}
+.sec-head .mono{color:var(--accent);font-weight:700}
+.kicker .mono{font-weight:700}
+.sheet h3,.card h3,.row h3{line-height:1.02}
+.card .cimg,.gallery figure.img{position:relative}
+.card .cimg::after{content:"";position:absolute;left:18px;bottom:0;border-left:13px solid transparent;border-right:13px solid transparent;border-bottom:13px solid var(--sheet)}
+
+/* ===== Nov 2026 rebuild: each project is its own numbered chapter (Aastha Shah's feedback) ===== */
+.work-intro{padding-bottom:clamp(32px,5vw,56px)}
+.proj-index{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));border-top:1px solid var(--ink)}
+.proj-index li{min-width:0}
+.proj-index li + li a{border-left:1px solid var(--rule);padding-left:16px}
+.proj-index a{display:grid;gap:4px;padding:16px 16px 16px 0;text-decoration:none;color:var(--ink);height:100%}
+.proj-index a:hover span:nth-child(2){text-decoration:underline;text-decoration-color:var(--bright);text-underline-offset:4px}
+.proj-index b{font-size:30px;font-weight:800;letter-spacing:-.04em;line-height:1;color:var(--bright-text)}
+.proj-index span:nth-child(2){font-size:19px;font-weight:700;letter-spacing:-.02em}
+@media (max-width:480px){.proj-index li + li a{border-left:0;padding-left:0;border-top:1px solid var(--rule)}}
+
+.chapter{--band-bg:var(--paper);display:grid;gap:clamp(24px,3.5vw,40px);padding-block:clamp(56px,8vw,104px) clamp(32px,5vw,56px);border-top:6px solid var(--ink);scroll-margin-top:68px}
+.chapter.alt{--band-bg:#F5F5F5;--sheet:#F5F5F5;--accent-soft:#FFFFFF}
+.ch-head{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(16px,3.5vw,44px);align-items:start}
+.ch-num{font-weight:800;font-size:clamp(72px,12vw,152px);line-height:.78;letter-spacing:-.07em;color:var(--bright)}
+.ch-head h3{font-size:clamp(38px,5.6vw,68px);font-weight:700;letter-spacing:-.045em;line-height:.95;margin-top:10px}
+.ch-head .wip{vertical-align:middle;font-size:13px;letter-spacing:0;margin-left:10px;position:relative;top:-.4em}
+.ch-line{font-size:clamp(18px,2vw,22px);font-weight:500;line-height:1.4;max-width:52ch;margin-top:14px}
+@media (max-width:600px){.ch-head{grid-template-columns:1fr;gap:8px}}
+
+.chapter .stats b small{font-size:.42em;letter-spacing:0;margin-left:4px;font-weight:700}
+.chapter .stats{border-top-width:3px}
+
+.did{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.did li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:baseline;font-size:17px;line-height:1.45;padding-bottom:12px;border-bottom:1px solid var(--rule)}
+.did li:last-child{border-bottom:0;padding-bottom:0}
+.did li::before{content:var(--marker);font-weight:700;color:var(--bright-text)}
+.chapter .credit{font-size:14px;color:var(--ink-2);max-width:80ch}
+
+.ch-end{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;border-top:1px solid var(--ink);padding-top:12px}
+.ch-end a{font-weight:700;color:var(--ink);text-decoration:none;font-size:16px}
+.ch-end a:hover{color:var(--bright-text)}
+section.more{padding-top:clamp(56px,8vw,96px)}
+
+/* claim strip: short bold statements instead of numbers (Nov 2026) */
+.claims{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));border-top:3px solid var(--ink)}
+.claims div{padding:16px 18px 16px 0;display:grid;gap:6px;align-content:start;min-width:0}
+.claims div + div{padding-left:18px;border-left:1px solid var(--rule)}
+.claims b{font-size:clamp(22px,2.4vw,28px);font-weight:700;letter-spacing:-.035em;line-height:1.05}
+.claims b::before{content:"";display:block;width:28px;height:4px;background:var(--bright);margin-bottom:12px}
+.claims span{font-size:15.5px;color:var(--ink-2);line-height:1.4}
+@media (max-width:480px){.claims div + div{padding-left:0;border-left:0;border-top:1px solid var(--rule)}}
+.claims.stack{grid-template-columns:1fr;border-top:0}
+.claims.stack div{padding:0 0 16px 0;border-left:0;border-bottom:1px solid var(--rule)}
+.claims.stack div + div{padding:16px 0;border-left:0}
+.claims.stack div:last-child{border-bottom:0}
+.ic-top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,3.5vw,44px);align-items:center}
+.ic-hero{margin:0}
+.ic-hero img{width:100%;height:auto;aspect-ratio:1/1;object-fit:contain;background:#FFFFFF;display:block}
+@media (max-width:760px){.ic-top{grid-template-columns:1fr}}
+.goal-h{font-size:15px;font-weight:700;margin-bottom:-24px}
+
+/* Research section: one card per row on phones (Nov 22 2026) */
+@media (max-width:760px){#build .caps{grid-template-columns:1fr}}
+
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top">Marc El Nawar</a>
+    <nav aria-label="Sections">
+      <a href="#work">Work</a>
+      <a href="#experience">Experience</a>
+      <a href="#beyond">Beyond the lab</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="cta-sq" href="#contact">Contact</a>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+  <section class="hero role-hero" aria-labelledby="name">
+   <div class="hero-grid">
+   <div class="hero-text">
+    <p class="kicker-role">Mechanical engineer · Designer · Maker</p>
+    <h1 id="name">Marc El Nawar</h1>
+    <p class="thesis">Products should fit people, <span class="hl">not the other way around.</span></p>
+    <p class="keywords">Additive Manufacturing · Human-Centered Device Design · Rapid Prototyping</p>
+    <div class="facts">
+      <span><b>American University of Beirut</b> · BE Mechanical Engineering</span>
+      <span><b>4.0 / 4.0</b> GPA · Merit Scholarship · Dean's Honors every semester</span>
+      <span>Visiting Undergraduate Researcher, <b>UT Austin MASLab</b></span>
+    </div>
+   <div class="actions">
+      <a class="btn primary" href="#work">See the work</a>
+      <a class="btn" href="cv.pdf" id="cv-link" target="_blank" rel="noopener">CV (PDF)</a>
+      <a class="btn" href="https://www.linkedin.com/in/marc-nawar" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+   </div>
+   <figure class="headshot"><img src="images/headshot.jpg" alt="Portrait of Marc El Nawar" width="800" height="1000"></figure>
+   </div>
+  </section>
+
+  <section aria-label="Highlights" class="awards">
+    <div><span class="mono">UT Austin · Jun 2026 – present</span><strong>Visiting Undergraduate Researcher, MASLab</strong></div>
+    <div><span class="mono">AUB · Apr 2026</span><strong>1st place, Product Design and Development competition (IronCast)</strong></div>
+    <div><span class="mono">Startup · 2026</span><strong>IronCast: co-founder and founding engineer</strong></div>
+    <div><span class="mono">MSFEA · Mar 2025</span><strong>Winner, Build It 7.0 hackathon</strong></div>
+  </section>
+
+  <section class="block band band-card work-intro" id="work" aria-labelledby="work-h">
+    <div class="sec-head">
+      <h2 id="work-h">From real problems to working products</h2>
+      <span class="mono">3 projects + a production shop</span>
+    </div>
+    <ol class="proj-index" aria-label="Projects on this page">
+      <li><a href="#ironcast"><b>01</b><span>IronCast</span><span class="mono">Scanned, printed cast</span></a></li>
+      <li><a href="#nozzle"><b>02</b><span>Self-gating nozzle</span><span class="mono">UT Austin MASLab</span></a></li>
+      <li><a href="#capstone"><b>03</b><span>Limb-scanning machine</span><span class="mono">Senior project, in progress</span></a></li>
+      <li><a href="#flatout"><b>04</b><span>Flatout.lb</span><span class="mono">Production shop</span></a></li>
+    </ol>
+  </section>
+
+  <!-- PROJECT 01: IRONCAST -->
+  <section class="chapter band" id="ironcast" aria-labelledby="ironcast-h">
+    <header class="ch-head">
+      <span class="ch-num" aria-hidden="true">01</span>
+      <div>
+        <div class="kicker"><span class="mono">AUB · Product Design and Development</span><span class="mono">2026</span><span class="mono">Team lead</span></div>
+        <h3 id="ironcast-h">IronCast</h3>
+        <p class="ch-line">A forearm cast designed from a 3D scan of the patient's arm. Two dials tighten it as swelling changes.</p>
+      </div>
+    </header>
+
+    <div class="ic-top">
+      <figure class="img ic-hero"><img src="images/ironcast-studio.jpg" alt="The finished IronCast standing upright on white: a white printed forearm cast with organic ventilation openings, two red dials and a steel cable laced around it" width="1100" height="1100"></figure>
+      <div class="claims stack" aria-label="What IronCast does">
+        <div><b>Adjusts to swelling</b><span>Two dials tighten a cable around the cast as the arm swells or heals.</span></div>
+        <div><b>Fitted from a 3D scan</b><span>Designed from the patient's own arm with a 3 mm offset, and the printed cast matched it.</span></div>
+        <div><b>75–80% lighter than plaster</b><span>408 g, with large openings so the skin can breathe.</span></div>
+        <div><b>1st place, now a startup</b><span>Won AUB's Product Design and Development competition. I co-founded the company.</span></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h4>How we built it</h4>
+      <div class="gallery g4p" aria-label="IronCast process, in order">
+        <figure class="img"><img src="images/ironcast-jig.jpg" alt="The printed red sliding-ring track, with the 3D scanner mounted on a carriage that rides around it" loading="lazy" width="750" height="563"><figcaption><span class="step">1 Scan</span>Printed jig keeps the scan distance constant</figcaption></figure>
+        <figure class="img"><img src="images/ironcast-scan.jpg" alt="Rendered 3D scan mesh of a forearm and hand" loading="lazy" width="1600" height="1200"><figcaption><span class="step">2 Model</span>Scan mesh of the arm</figcaption></figure>
+        <figure class="img"><img src="images/ironcast-bending.jpg" alt="Universal testing machine set up for a 3-point bending test" loading="lazy" width="767" height="575"><figcaption><span class="step">3 Test</span>Bending tests set the walls and infill</figcaption></figure>
+        <figure class="img"><img src="images/ironcast-arm.jpg" alt="IronCast forearm cast seen from the side on a table, with the two red tightening dials on top" loading="lazy" width="880" height="440"><figcaption><span class="step">4 Build</span>Printed cast with dials and cable lacing</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="two">
+      <div class="panel">
+        <h4>What I did</h4>
+        <ul class="did">
+          <li>Led the team and owned the pipeline from scan to design to print.</li>
+          <li>Built the scanning jig so a handheld scanner keeps a constant distance.</li>
+          <li>Started from patients and orthopedic physicians, then designed 17 concepts.</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h4>Tools</h4>
+        <div class="chips"><span>User research</span><span>3D scanning</span><span>SolidWorks</span><span>FDM printing</span><span>Mechanical testing</span></div>
+      </div>
+    </div>
+
+    <div class="ch-end"><span class="mono">End of project 01</span><a href="#nozzle">Next: 02 Self-gating nozzle ↓</a></div>
+  </section>
+
+  <!-- PROJECT 02: NOZZLE -->
+  <section class="chapter band alt" id="nozzle" aria-labelledby="nozzle-h">
+    <header class="ch-head">
+      <span class="ch-num" aria-hidden="true">02</span>
+      <div>
+        <div class="kicker"><span class="mono">UT Austin · MASLab</span><span class="mono">Jun 2026 – present</span><span class="mono">Visiting Undergraduate Researcher</span></div>
+        <h3 id="nozzle-h">Self-gating mixing nozzle</h3>
+        <p class="ch-line">A robot prints artificial reefs from a resin that starts curing on contact. My nozzle uses one motor to both mix it and cut the flow, so it doesn't drip or clog between paths.</p>
+      </div>
+    </header>
+
+    <div class="claims" aria-label="What the nozzle does">
+      <div><b>One motor, two jobs</b><span>The same motor mixes the resin and shuts off the flow.</span></div>
+      <div><b>Seals while it mixes</b><span>Reversing the motor seats the impeller in the outlet. Mixing never stops.</span></div>
+      <div><b>Clean stops, no drip</b><span>Bench-tested over repeated open and close cycles with mixed resin.</span></div>
+      <div><b>Presented at SFF 2026</b><span>By the lab, with my name on the work.</span></div>
+    </div>
+
+    <div class="two">
+      <div class="diagram" role="img" aria-label="Schematic of the nozzle in two states. Forward: the impeller spins and resin flows out of the open outlet. Reverse: the helical coupling pushes the impeller into the outlet seat, sealing it while the impeller keeps mixing.">
+        <svg viewBox="0 0 620 330" aria-hidden="true">
+          <g transform="translate(20,0)">
+            <text class="h" x="110" y="20" text-anchor="middle">FORWARD · OPEN</text>
+            <rect class="body" x="80" y="34" width="60" height="44"/>
+            <text x="110" y="61" text-anchor="middle">MOTOR</text>
+            <path class="acc" d="M150 50 a14 14 0 1 1 -2 22"/>
+            <polygon class="accf" points="146,76 156,70 146,66"/>
+            <line class="ln" x1="110" y1="78" x2="110" y2="96"/>
+            <rect class="body" x="98" y="96" width="24" height="30"/>
+            <path class="thin" d="M98 101 L122 109 M98 109 L122 117 M98 117 L122 125"/>
+            <text x="132" y="115">helical coupling</text>
+            <path class="ln" d="M60 132 H160 V236 L126 270 H94 L60 236 Z" fill="none"/>
+            <path class="resin" d="M62 150 H158 V235 L125 268 H95 L62 235 Z"/>
+            <line class="ln" x1="110" y1="126" x2="110" y2="222"/>
+            <g class="imp">
+              <rect x="86" y="160" width="48" height="5"/><rect x="86" y="182" width="48" height="5"/><rect x="86" y="204" width="48" height="5"/>
+              <polygon points="102,222 118,222 110,244"/>
+            </g>
+            <text x="14" y="160">A</text><line class="thin" x1="24" y1="156" x2="58" y2="156"/>
+            <text x="190" y="160" text-anchor="end">B</text><line class="thin" x1="162" y1="156" x2="180" y2="156"/>
+            <line class="ln" x1="94" y1="270" x2="94" y2="286"/><line class="ln" x1="126" y1="270" x2="126" y2="286"/>
+            <path class="acc" d="M110 276 V306"/><polygon class="accf" points="104,302 116,302 110,314"/>
+            <text x="132" y="304">mixed resin out</text>
+          </g>
+          <line class="thin" x1="280" y1="30" x2="280" y2="310" stroke-dasharray="4 5"/>
+          <g transform="translate(320,0)">
+            <text class="h" x="110" y="20" text-anchor="middle">REVERSE · SEALED</text>
+            <rect class="body" x="80" y="34" width="60" height="44"/>
+            <text x="110" y="61" text-anchor="middle">MOTOR</text>
+            <path class="acc" d="M70 50 a14 14 0 1 0 2 22"/>
+            <polygon class="accf" points="74,76 64,70 74,66"/>
+            <line class="ln" x1="110" y1="78" x2="110" y2="96"/>
+            <rect class="body" x="98" y="96" width="24" height="30"/>
+            <path class="thin" d="M98 101 L122 109 M98 109 L122 117 M98 117 L122 125"/>
+            <path class="ln" d="M60 132 H160 V236 L126 270 H94 L60 236 Z" fill="none"/>
+            <path class="resin" d="M62 150 H158 V235 L125 268 H95 L62 235 Z"/>
+            <line class="ln" x1="110" y1="126" x2="110" y2="244"/>
+            <g class="imp">
+              <rect x="86" y="182" width="48" height="5"/><rect x="86" y="204" width="48" height="5"/><rect x="86" y="226" width="48" height="5"/>
+              <polygon points="98,244 122,244 110,272"/>
+            </g>
+            <path class="acc" d="M176 150 V200"/><polygon class="accf" points="170,196 182,196 176,208"/>
+            <text x="186" y="182">impeller</text><text x="186" y="196">moves down</text>
+            <line class="ln" x1="94" y1="270" x2="94" y2="286"/><line class="ln" x1="126" y1="270" x2="126" y2="286"/>
+            <line class="acc" x1="88" y1="300" x2="132" y2="300"/>
+            <text x="140" y="304">no flow, still mixing</text>
+          </g>
+        </svg>
+        <div class="cap"><span class="mono">Schematic · not to scale</span><span class="mono">A + B = two-part resin</span></div>
+      </div>
+
+      <div class="panel">
+        <h4>What I did</h4>
+        <ul class="did">
+          <li>Designed the self-gating mechanism in SolidWorks: reversing the motor seats the impeller in the outlet while it keeps mixing.</li>
+          <li>Went through three mechanisms: a one-way clutch, a leadscrew with a slip clutch, then the half-turn helical coupling. Each revealed a requirement the one before had missed.</li>
+          <li>Built and bench-tested the final prototype.</li>
+          <li>Helped develop its Arduino control firmware, now in the lab's repository.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="gallery g3" aria-label="Nozzle photos and video">
+      <figure class="img wide natural"><img src="images/nozzle-bench-centered.jpg" alt="Nozzle prototype assembled in its black printed frame: stepper motor, coupling and nozzle body" loading="lazy" width="1703" height="726"><figcaption>The prototype on the bench</figcaption></figure>
+      <figure class="img"><img src="images/nozzle-cad-section.jpg" alt="SolidWorks section view through the nozzle" loading="lazy" width="564" height="752"><figcaption>Section view: impeller and outlet seat</figcaption></figure>
+      <figure class="img"><img src="images/nozzle-impeller.jpg" alt="CAD view of the impeller" loading="lazy" width="581" height="775"><figcaption>Impeller: Brandon Yu's toothed design (Georgia Tech), with the helical groove and sealing tip I added</figcaption></figure>
+      <figure class="img"><video src="images/nozzle-demo.mp4" width="720" height="1280" poster="images/nozzle-demo-poster.jpg" muted loop playsinline controls preload="metadata" aria-label="Video of the nozzle prototype running"></video><figcaption>Prototype running (16 s)</figcaption></figure>
+    </div>
+
+    <p class="credit">Prof. Yunlan (Emma) Zhang's group. Built on the active-mixing work of Koirala, Pavlovic and colleagues (UT Austin) and Brandon Yu's impeller (Georgia Tech). Corrie Van Sice proposed the one-motor goal and wrote the printer-side firmware.</p>
+
+    <div class="ch-end"><span class="mono">End of project 02</span><a href="#capstone">Next: 03 Limb-scanning machine ↓</a></div>
+  </section>
+
+  <!-- PROJECT 03: CAPSTONE -->
+  <section class="chapter band" id="capstone" aria-labelledby="capstone-h">
+    <header class="ch-head">
+      <span class="ch-num" aria-hidden="true">03</span>
+      <div>
+        <div class="kicker"><span class="mono">AUB · Senior design project</span><span class="mono">Fall 2026 – spring 2027</span><span class="mono">Team lead</span></div>
+        <h3 id="capstone-h">Limb-scanning machine <span class="wip">In progress</span></h3>
+        <p class="ch-line">Automates the scan IronCast did by hand and turns it into a printable cast.</p>
+      </div>
+    </header>
+
+    <h4 class="goal-h">What it is built to do</h4>
+    <div class="claims" aria-label="What the machine will do">
+      <div><b>Hands-free scan</b><span>A motorized mechanism will carry the scanner around the limb at a controlled distance.</span></div>
+      <div><b>No manual cleanup</b><span>The scan will go straight through automated mesh cleaning.</span></div>
+      <div><b>Designs the cast, not a copy</b><span>It will output a cast designed for that limb, ready to print, not just a shell that matches its shape.</span></div>
+    </div>
+
+    <div class="pipe" role="img" aria-label="Pipeline the machine feeds: limb, 3D scan, mesh, device design, then fabrication and fitting back on the limb.">
+      <svg viewBox="0 0 640 112" aria-hidden="true">
+        <g>
+          <rect class="body" x="4" y="30" width="104" height="48"/><text class="h" x="56" y="59" text-anchor="middle">Limb</text>
+          <rect class="body" x="136" y="30" width="104" height="48"/><text class="h" x="188" y="59" text-anchor="middle">3D scan</text>
+          <rect class="body" x="268" y="30" width="104" height="48"/><text class="h" x="320" y="59" text-anchor="middle">Mesh</text>
+          <rect class="body" x="400" y="30" width="104" height="48"/><text class="h" x="452" y="59" text-anchor="middle">Device design</text>
+          <rect class="body" x="532" y="30" width="104" height="48"/><text class="h" x="584" y="59" text-anchor="middle">Fabricate</text>
+          <path class="acc" d="M108 54 H128"/><polygon class="accf" points="126,49 136,54 126,59"/>
+          <path class="acc" d="M240 54 H260"/><polygon class="accf" points="258,49 268,54 258,59"/>
+          <path class="acc" d="M372 54 H392"/><polygon class="accf" points="390,49 400,54 390,59"/>
+          <path class="acc" d="M504 54 H524"/><polygon class="accf" points="522,49 532,54 522,59"/>
+          <path class="thin" d="M584 78 V96 H56 V84" stroke-dasharray="4 4"/><polygon class="accf" points="51,86 56,78 61,86"/>
+          <text x="320" y="108" text-anchor="middle">fit back on the limb</text>
+          <text x="188" y="20" text-anchor="middle">the machine</text>
+        </g>
+      </svg>
+      <div class="cap"><span class="mono">Planned pipeline · schematic</span></div>
+    </div>
+
+    <div class="panel">
+      <h4>What I'm doing</h4>
+      <ul class="did">
+        <li>Leading a team of three, advised by Dr. Jason Amatoury (Biomedical Engineering).</li>
+        <li>Comparing three machine concepts: a closed ring, an open C-arc and a rotating arm.</li>
+      </ul>
+    </div>
+
+    <div class="ch-end"><span class="mono">End of project 03</span><a href="#flatout">Next: 04 Flatout.lb ↓</a></div>
+  </section>
+
+  <!-- PROJECT 04: FLATOUT -->
+  <section class="chapter band alt" id="flatout" aria-labelledby="flatout-h">
+    <header class="ch-head">
+      <span class="ch-num" aria-hidden="true">04</span>
+      <div>
+        <div class="kicker"><span class="mono">Production shop</span><span class="mono">Since May 2024</span><span class="mono">Founder</span></div>
+        <h3 id="flatout-h">Flatout.lb</h3>
+        <p class="ch-line">Dioramas and display pieces for diecast cars. I design every piece in CAD and print it myself.</p>
+      </div>
+    </header>
+
+    <div class="stats" aria-label="Flatout.lb in numbers">
+      <div><b>~250</b><span>pieces a year</span></div>
+      <div><b>0</b><span>spent on ads</span></div>
+      <div><b>~30</b><span>large orders a year, at most</span></div>
+    </div>
+
+    <div class="gallery flat-g" aria-label="Flatout.lb products">
+      <figure class="img"><img src="images/flatout-garage-lift.jpg" alt="Black 3D-printed two-post garage lift holding a white BMW race car, with a silver BMW 2002 parked underneath" loading="lazy" width="900" height="900"><figcaption>Adjustable garage lift</figcaption></figure>
+      <figure class="img"><img src="images/flatout-rack.jpg" alt="Black 3D-printed three-level display rack holding three diecast sports cars on a bookshelf" loading="lazy" width="565" height="640"><figcaption>Three-level display rack</figcaption></figure>
+      <figure class="img"><img src="images/flatout-scania.jpg" alt="Large 3D-printed Scania truck model in blue and grey, on a laptop" loading="lazy" width="469" height="516"><figcaption>Large Scania truck model</figcaption></figure>
+    </div>
+
+    <div class="ch-end"><span class="mono">End of project 04</span><a href="#more-h">More projects ↓</a></div>
+  </section>
+
+  <section class="block band band-card more" aria-labelledby="more-h">
+    <div class="sec-head"><h2 id="more-h">More projects</h2></div>
+    <div class="cards">
+      <article class="card card-wide">
+        <figure class="cimg"><video src="images/locus-demo.mp4" width="576" height="1056" poster="images/locus-demo-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="53-second demo of Locus: photograph an outfit, the app detects the garment, then shows matching products from nearby stores with price and map"></video></figure>
+        <div class="txt">
+          <span class="mono">AI in Industry · EECE 503N · AUB · 2026 · Team of two</span>
+          <h3>Locus: visual fashion search</h3>
+          <p>Upload a photo of an outfit and Locus finds matching products in nearby boutiques, using CLIP image embeddings and a store-radius filter. I built the API gateway and the web app, set up the monitoring and CI, and worked on the visual engine and retraining with my teammate. The right product is in the top 5 for 34 of 35 test queries (97%), against 12% for text search.</p>
+          <figure class="bars"><figcaption>Recall@5 on a 35-query test set</figcaption><div class="bar"><span class="bar-name">Locus</span><span class="bar-track"><i style="width:97%"></i></span><span class="bar-val">0.97</span></div><div class="bar bar-base"><span class="bar-name">Text search</span><span class="bar-track"><i style="width:12%"></i></span><span class="bar-val">0.12</span></div></figure>
+        </div>
+      </article>
+      <article class="card card-wide">
+        <figure class="cimg"><img src="images/rockerbogie-prototype.jpg" width="1040" height="1300" alt="Small rocker-bogie robot with blue printed frame and six yellow wheels, held in a hand" loading="lazy"></figure>
+        <div class="txt">
+          <span class="mono">MECH 332 · AUB · Apr 2025</span>
+          <h3>Rocker-bogie stair climber</h3>
+          <p>A small robot that climbs stairs using the rocker-bogie suspension of NASA's Mars rovers. I did all the design and manufacturing.</p>
+        </div>
+      </article>
+      <article class="card card-wide">
+        <figure class="cimg"><img src="images/gokart-chassis.jpg" width="900" height="1125" alt="Steel go-kart chassis with wheels and rear axle, seen from above" loading="lazy"></figure>
+        <div class="txt">
+          <span class="mono">MECH 420 · AUB</span>
+          <h3>Go-kart chassis</h3>
+          <p>A steel chassis designed from scratch. I designed it on my own, apart from the shaft, and checked it with static FEA in SolidWorks Simulation.</p>
+        </div>
+      </article>
+      <article class="card card-wide">
+        <figure class="cimg"><img src="images/spidyleaks.jpg" width="1320" height="1650" alt="SpidyLeaks, a six-legged robot with exposed wiring, standing on a table" loading="lazy"></figure>
+        <div class="txt">
+          <span class="mono">Winner · Build It 7.0 hackathon · MSFEA · Mar 2025</span>
+          <h3>SpidyLeaks</h3>
+          <p>A six-legged robot that crawls inside HVAC ducts for routine maintenance and leak detection, designed, built and programmed during the 24-hour hackathon.</p>
+        </div>
+      </article>
+      <article class="card card-wide">
+        <figure class="cimg"><img src="images/f22.jpg" width="600" height="750" alt="The F-22-style RC aircraft held up on a sports field, surrounded by students" loading="lazy"></figure>
+        <div class="txt">
+          <span class="mono">Winner · IDEAS RC aircraft competition · MSFEA · Apr 2024</span>
+          <h3>F-22-style RC aircraft</h3>
+          <p>Won among 15+ teams.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="block band band-paper" id="build" aria-labelledby="build-h">
+    <div class="sec-head"><h2 id="build-h">What I want to work on next</h2></div>
+    <p class="lead-p" style="margin-bottom:28px"><strong>Point and Say:</strong> a design partner you can talk to. Start from a real part and say &ldquo;make this arm lighter.&rdquo; It asks what must not change, proposes options (pocketing, a new material, thinner walls, splitting it into printed parts), runs a quick simulation on each, and shows what each one costs in stiffness, weight, money and print time. Every answer it gives can actually be made.</p>
+    <div class="caps">
+      <div><h3>What must not change?</h3><ul><li>Holes, mating faces and fixed features are set first, so the system knows what it is free to change</li></ul></div>
+      <div><h3>Can it be built from parts?</h3><ul><li>Parts that snap, slide, hinge or bolt together</li><li>Bigger than the printer, able to move, repaired or reused by the owner</li></ul></div>
+      <div><h3>Can it be made, within budget, and will it hold?</h3><ul><li>Checked against the process, against physics and against the budget</li><li>If not, it says why and offers the closest version that works</li></ul></div>
+    </div>
+    <p style="margin:28px 0 8px"><strong>Where it comes from:</strong> <a href="#flatout">Flatout.lb</a> (parts that print) &middot; <a href="#ironcast">IronCast</a> (parts that do a job) &middot; <a href="#nozzle">the nozzle</a> (parts that move together)</p>
+  </section>
+
+  <section class="block band band-dark" id="capabilities" aria-labelledby="cap-h">
+    <div class="sec-head"><h2 id="cap-h">Skills</h2></div>
+    <div class="caps">
+      <div><h3>Scan</h3><ul><li>3D scanning (Creality)</li><li>Scan jigs</li><li>Scan to CAD</li></ul></div>
+      <div><h3>Design</h3><ul><li>SolidWorks, AutoCAD</li><li>Mechanism design</li><li>User research: surveys, physician interviews</li></ul></div>
+      <div><h3>Analyze</h3><ul><li>FEA in SolidWorks Simulation</li><li>3-point bending tests</li><li>Bench testing</li></ul></div>
+      <div><h3>Make</h3><ul><li>FDM and resin printing: Raise3D, Bambu, Creality, Elegoo</li><li>CNC machining</li></ul></div>
+      <div><h3>Run</h3><ul><li>Arduino firmware</li><li>Python, MATLAB</li></ul></div>
+    </div>
+  </section>
+
+  <section class="block band band-paper" id="experience" aria-labelledby="exp-h">
+    <div class="sec-head"><h2 id="exp-h">Experience</h2></div>
+    <div class="rows">
+      <div class="row">
+        <div><p class="meta">Jun 2026 – present</p></div>
+        <div><h3>Visiting Undergraduate Researcher, MASLab, UT Austin</h3><p>Prof. Yunlan (Emma) Zhang's group, robotic reactive-extrusion 3D printing of marine reef structures. Built the self-gating nozzle shown above; now working remotely on the group's literature dataset on how surface geometry affects oyster larval settlement.</p></div>
+      </div>
+      <div class="row">
+        <div><p class="meta">Aug – Dec 2025</p></div>
+        <div><h3>Exchange semester, The University of Sydney</h3><p>Selected by AUB for a mechanical engineering exchange semester.</p></div>
+      </div>
+      <div class="row">
+        <div><p class="meta">Jan – May 2025</p></div>
+        <div><h3>Undergraduate Research Assistant, AUB</h3><p>Reforestation drone project under Dr. Dany Abou Jaoude. Designed 5 seeding mechanisms.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block band band-card" id="beyond" aria-labelledby="beyond-h">
+    <div class="sec-head"><h2 id="beyond-h">Beyond the lab</h2></div>
+    <div class="beyond">
+      <div class="rows">
+        <div class="row">
+          <div><p class="meta">Vice President · Oct 2026 – present</p></div>
+          <div><h3>ASME AUB</h3><p>Leading a team of 40 to 50 members. Treasurer before that.</p></div>
+        </div>
+        <div class="row">
+          <div><p class="meta">Branch leader · since 2019</p></div>
+          <div><h3>MEJ youth movement</h3><p>Five leaders report to me, each responsible for 10 to 15 children. Member since 2014.</p></div>
+        </div>
+        <div class="row">
+          <div><p class="meta">Co-founder</p></div>
+          <div><h3>AUB Running Club and AUB Triathlon Community</h3><p>Co-founder of both.</p></div>
+        </div>
+        <div class="row">
+          <div><p class="meta">Sports</p></div>
+          <div><h3>Ironman athlete</h3><p>Ironman 70.3 finisher (Western Sydney), with more Ironman races to come.</p></div>
+        </div>
+        <div class="row">
+          <div><p class="meta">Music · 9 years</p></div>
+          <div><h3>Classical guitar</h3><p>Nine years at the Lebanese National Higher Conservatory of Music.</p></div>
+        </div>
+      </div>
+      <figure class="img"><img src="images/ironman.jpg" alt="Marc crossing the finish line under the Ironman 70.3 Western Sydney arch, arms spread" loading="lazy" width="1080" height="1440"><figcaption>Finish line, Ironman 70.3 Western Sydney</figcaption></figure>
+    </div>
+  </section>
+
+</main>
+
+<footer class="band band-foot contact-band" id="contact" aria-labelledby="contact-h">
+  <div class="wrap">
+    <h2 id="contact-h">Contact</h2>
+    <p class="contact-intro">Open to graduate research positions and engineering roles. I'd be glad to talk about any of this work.</p>
+    <div class="contact">
+      <div><span class="mono">Email</span><a class="v" href="mailto:marcnawar4@gmail.com" id="email">marcnawar4@gmail.com</a><button class="copy" type="button" data-copy="marcnawar4@gmail.com" id="copy-email">Copy email</button></div>
+      <div><span class="mono">LinkedIn</span><a class="v" href="https://www.linkedin.com/in/marc-nawar" target="_blank" rel="noopener">linkedin.com/in/marc-nawar</a></div>
+      <div><span class="mono">CV</span><a class="v" href="cv.pdf" target="_blank" rel="noopener">Open CV (PDF)</a></div>
+    </div>
+    <p class="mono foot-note">Beirut, Lebanon · English, French, Arabic</p>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('[data-copy]').forEach(function(b){
+  b.addEventListener('click', function(){
+    var t = b.getAttribute('data-copy');
+    function done(){ b.textContent = 'Copied'; setTimeout(function(){ b.textContent = 'Copy email'; }, 1800); }
+    function fallback(){
+      var el = document.getElementById('email');
+      try { var r = document.createRange(); r.selectNodeContents(el); var s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = 'Selected: press Ctrl+C'; setTimeout(function(){ b.textContent = 'Copy email'; }, 3000); } catch(e){}
+    }
+    try { navigator.clipboard.writeText(t).then(done, fallback); } catch(e){ fallback(); }
+  });
+});
+</script>
+
+</body>
+</html>
