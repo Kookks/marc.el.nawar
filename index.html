@@ -427,7 +427,7 @@ section.more{padding-top:clamp(56px,8vw,96px)}
     <p class="kicker-role">Mechanical engineer · Designer · Maker</p>
     <h1 id="name">Marc El Nawar</h1>
     <p class="thesis">Products should fit people, <span class="hl">not the other way around.</span></p>
-    <p class="keywords">Additive Manufacturing · Human-Centered Device Design · Rapid Prototyping</p>
+    <p class="keywords">AI-Assisted Design · Additive Manufacturing · Human-Centered Device Design · Rapid Prototyping</p>
     <div class="facts">
       <span><b>American University of Beirut</b> · BE Mechanical Engineering</span>
       <span><b>4.0 / 4.0</b> GPA · Merit Scholarship · Dean's Honors every semester</span>
@@ -589,7 +589,7 @@ section.more{padding-top:clamp(56px,8vw,96px)}
           <li>Designed the self-gating mechanism in SolidWorks: reversing the motor seats the impeller in the outlet while it keeps mixing.</li>
           <li>Went through three mechanisms: a one-way clutch, a leadscrew with a slip clutch, then the half-turn helical coupling. Each revealed a requirement the one before had missed.</li>
           <li>Built and bench-tested the final prototype.</li>
-          <li>Helped develop its Arduino control firmware, now in the lab's repository.</li>
+          <li>Wrote its Arduino control firmware, now in the lab's repository.</li>
         </ul>
       </div>
     </div>
@@ -601,7 +601,7 @@ section.more{padding-top:clamp(56px,8vw,96px)}
       <figure class="img"><video src="images/nozzle-demo.mp4" width="720" height="1280" poster="images/nozzle-demo-poster.jpg" muted loop playsinline controls preload="metadata" aria-label="Video of the nozzle prototype running"></video><figcaption>Prototype running (16 s)</figcaption></figure>
     </div>
 
-    <p class="credit">Prof. Yunlan (Emma) Zhang's group. Built on the active-mixing work of Koirala, Pavlovic and colleagues (UT Austin) and Brandon Yu's impeller (Georgia Tech). Corrie Van Sice proposed the one-motor goal and wrote the printer-side firmware.</p>
+    <p class="credit">Prof. Yunlan (Emma) Zhang's group. Built on the active-mixing work of Koirala, Pavlovic and colleagues (UT Austin) and Brandon Yu's impeller (Georgia Tech). Corrie Van Sice wrote the printer-side firmware.</p>
 
     <div class="ch-end"><span class="mono">End of project 02</span><a href="#capstone">Next: 03 Limb-scanning machine ↓</a></div>
   </section>
@@ -728,16 +728,6 @@ section.more{padding-top:clamp(56px,8vw,96px)}
     </div>
   </section>
 
-  <section class="block band band-paper" id="build" aria-labelledby="build-h">
-    <div class="sec-head"><h2 id="build-h">What I want to work on next</h2></div>
-    <p class="lead-p" style="margin-bottom:28px"><strong>Point and Say:</strong> a design partner you can talk to. Start from a real part and say &ldquo;make this arm lighter.&rdquo; It asks what must not change, proposes options (pocketing, a new material, thinner walls, splitting it into printed parts), runs a quick simulation on each, and shows what each one costs in stiffness, weight, money and print time. Every answer it gives can actually be made.</p>
-    <div class="caps">
-      <div><h3>What must not change?</h3><ul><li>Holes, mating faces and fixed features are set first, so the system knows what it is free to change</li></ul></div>
-      <div><h3>Can it be built from parts?</h3><ul><li>Parts that snap, slide, hinge or bolt together</li><li>Bigger than the printer, able to move, repaired or reused by the owner</li></ul></div>
-      <div><h3>Can it be made, within budget, and will it hold?</h3><ul><li>Checked against the process, against physics and against the budget</li><li>If not, it says why and offers the closest version that works</li></ul></div>
-    </div>
-    <p style="margin:28px 0 8px"><strong>Where it comes from:</strong> <a href="#flatout">Flatout.lb</a> (parts that print) &middot; <a href="#ironcast">IronCast</a> (parts that do a job) &middot; <a href="#nozzle">the nozzle</a> (parts that move together)</p>
-  </section>
 
   <section class="block band band-dark" id="capabilities" aria-labelledby="cap-h">
     <div class="sec-head"><h2 id="cap-h">Skills</h2></div>
@@ -795,6 +785,17 @@ section.more{padding-top:clamp(56px,8vw,96px)}
       </div>
       <figure class="img"><img src="images/ironman.jpg" alt="Marc crossing the finish line under the Ironman 70.3 Western Sydney arch, arms spread" loading="lazy" width="1080" height="1440"><figcaption>Finish line, Ironman 70.3 Western Sydney</figcaption></figure>
     </div>
+  </section>
+
+  <section class="block band band-paper" id="build" aria-labelledby="build-h">
+    <div class="sec-head"><h2 id="build-h">What I want to build</h2></div>
+    <p class="lead-p" style="margin-bottom:28px"><strong>Mate: an AI that engineers.</strong> AI agents that use CAD build the shape you describe. Mate would think like a senior mechanical engineer: understand what a machine is for and what limits it, question a weak starting point, then design it to work within its budget and constraints.</p>
+    <div class="caps">
+      <div><h3>Find the goal behind the prompt</h3><ul><li>What the machine is for, and what limits it</li><li>Flag a weak or biased starting point before modeling anything</li></ul></div>
+      <div><h3>Check it like a senior engineer</h3><ul><li>Function, loads, failure modes, process and cost</li><li>What already exists, and why industry does it that way</li></ul></div>
+      <div><h3>Prove it survives reality</h3><ul><li>Build what it designs and test it</li><li>Feed every failure back so its judgment improves</li></ul></div>
+    </div>
+    <p style="margin:28px 0 8px"><strong>Where it comes from:</strong> <a href="#nozzle">the nozzle</a> (three mechanisms, each missing a requirement) &middot; <a href="#ironcast">IronCast</a> (one arm modeled by hand) &middot; <a href="#flatout">Flatout.lb</a> (one-off designs made ready for volume)</p>
   </section>
 
 </main>
